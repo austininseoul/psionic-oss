@@ -235,14 +235,17 @@ fn subdirectories_are_sealed_but_never_gated() -> Result<()> {
 fn unexpected_files_fail_seal_and_verify() -> Result<()> {
     let dir = sealed("unexpected")?;
     fs::create_dir(dir.results().join("sub"))?;
-    let names: [(&[u8], &str); 6] = [
+    let mut names: Vec<(&[u8], &str)> = vec![
         (b"notes.txt", "\"notes.txt\": unexpected file"),
-        (b"S.JSON", "\"S.JSON\": unexpected file"),
+        (b"OTHER.JSON", "\"OTHER.JSON\": unexpected file"),
         (b".hidden", "\".hidden\": unexpected file"),
         (b"sub/ledger.jsonl", "\"sub/ledger.jsonl\": unexpected file"),
-        (b"bad\xff.json", "file name is not UTF-8"),
-        (b"sub/bad\xff", "file name is not UTF-8"),
     ];
+    if !cfg!(target_os = "macos") {
+        // APFS rejects non-UTF-8 filenames at the kernel level (EILSEQ).
+        names.push((b"bad\xff.json", "file name is not UTF-8"));
+        names.push((b"sub/bad\xff", "file name is not UTF-8"));
+    }
     for (name, expected) in names {
         let file = dir.results().join(OsStr::from_bytes(name));
         fs::write(&file, "{}")?;
