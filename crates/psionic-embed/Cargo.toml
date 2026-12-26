@@ -1,0 +1,47 @@
+[package]
+name = "psionic-embed"
+description = "Optional in-process ONNX BGE-small embeddings plus pure-Rust int8 quantization"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[features]
+default = []
+onnx-local = [
+    "dep:dirs",
+    "dep:hex",
+    "dep:ort",
+    "dep:reqwest",
+    "dep:serde_json",
+    "dep:sha2",
+    "dep:tempfile",
+    "dep:tokenizers",
+    "dep:tokio",
+]
+
+[dependencies]
+anyhow.workspace = true
+psionic-core.workspace = true
+dirs = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+tempfile = { workspace = true, optional = true }
+tokenizers = { version = "0.22", default-features = false, features = ["fancy-regex"], optional = true }
+tokio = { workspace = true, optional = true }
+
+# The prebuilt macOS runtime links cleanly; Linux loads `libonnxruntime.so` at runtime so no C++ is linked.
+[target.'cfg(target_os = "macos")'.dependencies]
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-rustls", "api-31"], optional = true }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-31"], optional = true }
+
+[dev-dependencies]
+psionic-core = { workspace = true, features = ["test-env"] }
+
+[lints]
+workspace = true

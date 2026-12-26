@@ -1,0 +1,33 @@
+[package]
+name = "psionic-strategies"
+version.workspace = true
+edition = "2024"
+license.workspace = true
+publish = false
+
+[lib]
+name = "psionic_strategies"
+
+[[bin]]
+name = "psionic-strategies-cli"
+path = "src/bin/psionic-strategies-cli.rs"
+
+[dependencies]
+rusqlite = { version = "0.43", features = ["bundled", "hooks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+unicode-general-category = "1"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+

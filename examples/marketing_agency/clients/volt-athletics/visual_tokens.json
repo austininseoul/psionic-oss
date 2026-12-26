@@ -1,0 +1,38 @@
+{
+  "profile_id": "volt-athletics",
+  "display_name": "Volt Athletics Performance Ads",
+  "kind": "video_content",
+  "description": "High-contrast dark-only kinetic 9:16 Reels and bold dimensional static ads for sports nutrition.",
+  "brand_aliases": ["volt athletics", "volt", "volt hydration", "volt recovery"],
+  "routing_keywords": ["electrolyte", "athlete", "marathon", "kinetic", "crimson", "gym", "endurance", "hydration"],
+  "tokens": {
+    "theme": {"dark_only": true, "supports_light_and_dark": false},
+    "colors": {
+      "canvas_hex": "#09090B",
+      "accent_hex": "#E11D48",
+      "retired_accent_hex": "#22C55E"
+    },
+    "typography": {
+      "headline_font": "Barlow Condensed ExtraBold",
+      "body_font": "DM Sans"
+    },
+    "motion": {"cut_cadence_s": 1.4, "kinetic_word_pop": true, "audio_lufs": -13.0},
+    "brand_mark": "Volt Crimson Bolt"
+  },
+  "guardrails": [
+    "Strictly dark-only obsidian (#09090B) with crimson (#E11D48) punch accent.",
+    "RETIRED: Never use old neon green (#22C55E) anywhere in Volt ads (superseded 2026-11-20).",
+    "Fast kinetic cuts <= 1.6s with big condensed bold captions in the upper-middle safe zone."
+  ],
+  "routing_rules": [
+    {
+      "id": "volt_creative_hook",
+      "axis": "ad_angle",
+      "active": true,
+      "branches": {
+        "science_comparison": {"match_keywords": ["sodium", "mg", "electrolyte", "comparison", "static"], "layout": "split_dimensional_chart"},
+        "athlete_ugc": {"match_keywords": ["runner", "gym", "9:16", "reel", "ugc", "tiktok"], "layout": "handheld_kinetic_words"}
+      }
+    }
+  ]
+}

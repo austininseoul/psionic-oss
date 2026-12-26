@@ -1,0 +1,40 @@
+{
+  "profile_id": "kestrel-console",
+  "display_name": "Kestrel Web Console UI",
+  "kind": "web_product",
+  "description": "Light-first B2B cloud console dashboard, tables, billing modals, and API key views.",
+  "brand_aliases": ["kestrel console", "web console", "kestrel app", "dashboard ui"],
+  "routing_keywords": ["console", "dashboard", "billing modal", "api keys table", "sidebar", "react component", "status badge"],
+  "tokens": {
+    "theme": {"dark_only": false, "supports_light_and_dark": true},
+    "colors": {
+      "canvas_hex": "#F9FAFB",
+      "surface_hex": "#FFFFFF",
+      "primary_hex": "#2563EB",
+      "border_hex": "#E5E7EB",
+      "danger_hex": "#DC2626"
+    },
+    "typography": {
+      "app_ui_font": "Inter",
+      "mono_font": "Geist Mono"
+    },
+    "icons": {"library": "Lucide"},
+    "brand_mark": "Kestrel Geometric Wing"
+  },
+  "guardrails": [
+    "Default canvas MUST be light #F9FAFB with crisp 1px #E5E7EB borders and #2563EB primary CTA.",
+    "Use tabular-nums Geist Mono for all latency, quota, and billing tables.",
+    "Never copy dark-only emerald #10B981 developer docs styling into the customer web console."
+  ],
+  "routing_rules": [
+    {
+      "id": "console_surface_density",
+      "axis": "component_surface",
+      "active": true,
+      "branches": {
+        "metrics_table": {"match_keywords": ["table", "logs", "webhooks", "quota"], "row_height_px": 40, "font": "Geist Mono"},
+        "settings_modal": {"match_keywords": ["modal", "billing", "api key", "settings"], "max_width_px": 560, "destructive_confirm": "typed_slug"}
+      }
+    }
+  ]
+}

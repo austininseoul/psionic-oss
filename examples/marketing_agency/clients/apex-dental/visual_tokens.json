@@ -1,0 +1,38 @@
+{
+  "profile_id": "apex-dental",
+  "display_name": "Apex Dental Group Ads",
+  "kind": "client",
+  "description": "Clean clinical light-mode Meta static and explainer ads for dental implants.",
+  "brand_aliases": ["apex dental", "apex implants", "apex dental group"],
+  "routing_keywords": ["dental", "implant", "cbct", "clinic", "patient", "hipaa", "teal clinical"],
+  "tokens": {
+    "theme": {"dark_only": false, "supports_light_and_dark": false},
+    "colors": {
+      "canvas_hex": "#F8FAFC",
+      "accent_hex": "#0D9488",
+      "ink_hex": "#0F172A"
+    },
+    "typography": {
+      "headline_font": "Plus Jakarta Sans",
+      "body_font": "Inter"
+    },
+    "compliance": {"hipaa_strict": true, "disclaimer_required": "Individual results vary. Licensed dental providers."},
+    "brand_mark": "Apex Teal Crest"
+  },
+  "guardrails": [
+    "Always keep clean clinical light canvas (#F8FAFC) with calming teal (#0D9488) CTA.",
+    "Never use dark neon backgrounds or graphic surgical imagery.",
+    "Must include licensed provider disclaimer on every static and video end-card."
+  ],
+  "routing_rules": [
+    {
+      "id": "apex_ad_format",
+      "axis": "deliverable_format",
+      "active": true,
+      "branches": {
+        "static_meta": {"match_keywords": ["static", "carousel", "4:5", "poster"], "aspect_ratio": "4:5", "max_headline_words": 7},
+        "doctor_explainer": {"match_keywords": ["video", "9:16", "reel", "doctor", "spokesperson"], "aspect_ratio": "9:16", "captions": "clean_bottom_white_pill"}
+      }
+    }
+  ]
+}

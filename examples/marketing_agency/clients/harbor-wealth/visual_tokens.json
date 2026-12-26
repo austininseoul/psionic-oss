@@ -1,0 +1,37 @@
+{
+  "profile_id": "harbor-wealth",
+  "display_name": "Harbor Wealth Editorial Ads",
+  "kind": "brand_editorial",
+  "description": "Warm editorial serif static posters and LinkedIn/YouTube pre-roll for private wealth management.",
+  "brand_aliases": ["harbor wealth", "harbor advisory", "harbor private wealth"],
+  "routing_keywords": ["wealth", "retirement", "tax", "fiduciary", "sec", "editorial serif", "linkedin ad"],
+  "tokens": {
+    "theme": {"dark_only": false, "supports_light_and_dark": false},
+    "colors": {
+      "canvas_hex": "#FAF7F2",
+      "accent_hex": "#1E3A5F",
+      "ink_hex": "#1C1917"
+    },
+    "typography": {
+      "headline_font": "Newsreader",
+      "body_font": "Inter"
+    },
+    "compliance": {"sec_marketing_rule": true, "no_return_guarantees": true},
+    "brand_mark": "Harbor Navy Monogram"
+  },
+  "guardrails": [
+    "Use warm editorial ivory (#FAF7F2) with deep navy (#1E3A5F) and Newsreader serif headlines.",
+    "Never use hype punctuation, countdown timers, or guaranteed return numbers (SEC violation)."
+  ],
+  "routing_rules": [
+    {
+      "id": "harbor_channel",
+      "axis": "placement",
+      "active": true,
+      "branches": {
+        "linkedin_editorial": {"match_keywords": ["linkedin", "whitepaper", "static", "tax"], "format": "editorial_pull_quote"},
+        "youtube_preroll": {"match_keywords": ["youtube", "16:9", "advisor", "video"], "format": "calm_studio_talking_head"}
+      }
+    }
+  ]
+}

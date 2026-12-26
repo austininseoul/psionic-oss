@@ -1,0 +1,40 @@
+{
+  "name": "psionic-sdk",
+  "version": "0.2.0",
+  "description": "Zero-dependency TypeScript and JavaScript SDK for Psionic Cloud long-term agent memory",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "psionic",
+    "ai-memory",
+    "agent-memory",
+    "mcp",
+    "rag",
+    "long-term-memory"
+  ],
+  "homepage": "https://psionic.sh/docs/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/austininseoul/psionic-mcp.git",
+    "directory": "packages/psionic-sdk"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

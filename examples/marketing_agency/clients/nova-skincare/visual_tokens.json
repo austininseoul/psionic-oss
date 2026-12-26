@@ -1,0 +1,37 @@
+{
+  "profile_id": "nova-skincare",
+  "display_name": "Nova Skincare UGC & Organic Ads",
+  "kind": "client",
+  "description": "Warm natural-light UGC TikTok/Reels and clean editorial skincare static ads.",
+  "brand_aliases": ["nova skincare", "nova serum", "nova ceramide"],
+  "routing_keywords": ["skincare", "serum", "ceramide", "ugc", "tiktok", "creator", "beauty", "barrier repair"],
+  "tokens": {
+    "theme": {"dark_only": false, "supports_light_and_dark": false},
+    "colors": {
+      "canvas_hex": "#FFFBF5",
+      "accent_hex": "#D97706",
+      "ink_hex": "#292524"
+    },
+    "typography": {
+      "headline_font": "Instrument Serif",
+      "body_font": "DM Sans"
+    },
+    "authenticity": {"require_real_face_provenance": true, "reject_ai_skin_smoothing": true},
+    "brand_mark": "Nova Sunburst Seal"
+  },
+  "guardrails": [
+    "Warm cream (#FFFBF5) and amber (#D97706) palette with natural daylight skin texture.",
+    "Strictly verify real creator face provenance; reject any AI-generated or over-smoothed portrait."
+  ],
+  "routing_rules": [
+    {
+      "id": "nova_ugc_style",
+      "axis": "shot_type",
+      "active": true,
+      "branches": {
+        "bathroom_mirror_ugc": {"match_keywords": ["ugc", "iphone", "tiktok", "reel", "morning routine"], "apply_studio_grade": false, "captions": "native_ig_clean"},
+        "product_poster": {"match_keywords": ["static", "poster", "4:5", "serum bottle"], "apply_studio_grade": true, "layout": "editorial_bottle_macro"}
+      }
+    }
+  ]
+}

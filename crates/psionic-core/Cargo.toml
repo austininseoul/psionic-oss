@@ -1,0 +1,40 @@
+[package]
+name = "psionic-core"
+description = "Unified SQLite WAL memory spine: transcripts, facts, entities, knowledge banks, briefs and hybrid retrieval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[features]
+default = []
+# Per-thread overrides for `psionic_core::env`; enable only from dev-dependencies.
+test-env = []
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+hex.workspace = true
+hmac.workspace = true
+once_cell.workspace = true
+rand.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+psionic-core = { path = ".", features = ["test-env"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

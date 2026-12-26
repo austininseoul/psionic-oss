@@ -1,0 +1,75 @@
+{
+  "format_version": 1,
+  "provenance": "derived_public_subset_from_private_sealed_ledger",
+  "transformation_note": "Filtered to 10 explicit public suites (omitted 6 internal gate suites and 6 internal verdict suites) and replaced internal 'why' notes with neutral suite labels.",
+  "source_gates_sha256": "cdc36cfd60c0c6f002d8cfb3ea3446de8c4621a2a9817866080cc7509d01ed6d",
+  "source_verdicts_sha256": "4a39bf98560fd587a861c3bce060c617438ddfd37297a6d8219abdd859b55c49",
+  "gates_file": "sota_harness/gates.json",
+  "exported_gates_sha256": "d333090a3f9bb49e0b3d40332d60c36bcc5b5aef85aa388d2785af0d7cae2c49",
+  "verdicts_file": "verdicts.json",
+  "verdicts_sha256": "5fafe722663ca28c63314ec8eec924fe01bac59976a0e11b89b380b291706823",
+  "omitted_internal_gate_suites_count": 6,
+  "omitted_internal_verdict_suites_count": 6,
+  "suites": [
+    {
+      "suite": "enterpriserag_bench",
+      "verdict": "NOT_COMPARABLE",
+      "score_pct": 95.09,
+      "dataset_sha256": "f9524b9157cd43aae36b99333a124738804306ea6d07f332d49faa6d3d147905"
+    },
+    {
+      "suite": "longmemeval_s",
+      "verdict": "MET",
+      "score_pct": 99.2,
+      "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+    },
+    {
+      "suite": "locomo_mem0",
+      "verdict": "NOT_COMPARABLE",
+      "score_pct": 97.47,
+      "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+    },
+    {
+      "suite": "locomo_strict",
+      "verdict": "NO_EVIDENCE",
+      "score_pct": null,
+      "dataset_sha256": null
+    },
+    {
+      "suite": "supportbench",
+      "verdict": "NOT_COMPARABLE",
+      "score_pct": 99.12,
+      "dataset_sha256": "286a48b8f506b37dc85c791b9038a23f97df9073dbd8635e690d5726996b2efb"
+    },
+    {
+      "suite": "atm_bench",
+      "verdict": "MET",
+      "score_pct": 97.75,
+      "dataset_sha256": "ab6eaa9df62fb4162e0f5eecd98768a7e3ae721e32d2db2cf227ff41e3295762"
+    },
+    {
+      "suite": "legalbench_mini_no_filenames",
+      "verdict": "INCOMPLETE",
+      "score_pct": 98.66,
+      "dataset_sha256": null
+    },
+    {
+      "suite": "legalbench_mini_with_filenames",
+      "verdict": "INCOMPLETE",
+      "score_pct": 98.66,
+      "dataset_sha256": null
+    },
+    {
+      "suite": "vidore_v3_markdown",
+      "verdict": "INCOMPLETE",
+      "score_pct": 70.79,
+      "dataset_sha256": null
+    },
+    {
+      "suite": "vidore_v3_pdf",
+      "verdict": "INCOMPLETE",
+      "score_pct": 70.85,
+      "dataset_sha256": null
+    }
+  ]
+}

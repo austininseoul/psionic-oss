@@ -1,0 +1,38 @@
+{
+  "profile_id": "kestrel-docs",
+  "display_name": "Kestrel Developer Docs Portal",
+  "kind": "brand_editorial",
+  "description": "Dark-only developer documentation, CLI quickstarts, and API reference portal.",
+  "brand_aliases": ["kestrel docs", "developer docs", "api reference", "docs portal"],
+  "routing_keywords": ["docs", "documentation", "cli reference", "sdk guide", "code snippet", "changelog page", "dark portal"],
+  "tokens": {
+    "theme": {"dark_only": true, "supports_light_and_dark": false},
+    "colors": {
+      "canvas_hex": "#0B0D12",
+      "surface_hex": "#131722",
+      "accent_hex": "#10B981",
+      "border_hex": "#1F2937"
+    },
+    "typography": {
+      "headline_font": "Space Grotesk",
+      "mono_font": "JetBrains Mono"
+    },
+    "icons": {"library": "Phosphor"},
+    "brand_mark": "Kestrel Terminal Prompt >_"
+  },
+  "guardrails": [
+    "Developer docs portal is strictly dark-only (#0B0D12 canvas, #10B981 emerald accent).",
+    "All curl and SDK snippets use JetBrains Mono with one-click copy and zero light-mode override."
+  ],
+  "routing_rules": [
+    {
+      "id": "docs_code_tabs",
+      "axis": "doc_section",
+      "active": true,
+      "branches": {
+        "api_reference": {"match_keywords": ["endpoint", "curl", "paseto", "webhook"], "show_tabs": ["curl", "typescript", "python", "go"]},
+        "migration_guide": {"match_keywords": ["migration", "upgrade", "adr", "breaking"], "show_before_after_diff": true}
+      }
+    }
+  ]
+}

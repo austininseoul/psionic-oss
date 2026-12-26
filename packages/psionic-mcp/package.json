@@ -1,0 +1,42 @@
+{
+  "name": "psionic-mcp",
+  "version": "0.2.0",
+  "description": "MCP server for Psionic long-term AI agent memory (Cloud Streamable HTTP bridge + local CLI mode + client config generator)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "psionic-mcp": "./bin/psionic-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/bridge.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "psionic",
+    "agent-memory",
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "homepage": "https://psionic.sh/docs/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/austininseoul/psionic-mcp.git",
+    "directory": "packages/psionic-mcp"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "mcpName": "io.github.austininseoul/psionic"
+}

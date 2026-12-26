@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.austininseoul/psionic",
+  "title": "Psionic Memory",
+  "description": "Long-term memory for AI agents: retain, recall, search, reflect, and forget across sessions.",
+  "version": "0.2.0",
+  "websiteUrl": "https://psionic.sh/docs/",
+  "repository": {
+    "url": "https://github.com/austininseoul/psionic-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cloud.psionic.sh/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token for your Psionic Cloud vault",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Psionic Cloud API key (psn_live_...)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "psionic-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PSIONIC_API_KEY",
+          "description": "Psionic Cloud API key (psn_live_...)",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PSIONIC_API_URL",
+          "description": "Optional custom Psionic Cloud origin",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

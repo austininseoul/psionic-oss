@@ -1,0 +1,30 @@
+{
+  "profile_id": "kestrel-launch-video",
+  "display_name": "Kestrel Product Launch & Changelog Videos",
+  "kind": "video_content",
+  "description": "16:9 product demo walkthroughs, release highlight reels, and engineering explainers.",
+  "brand_aliases": ["kestrel video", "launch video", "changelog video", "product demo video"],
+  "routing_keywords": ["video", "16:9", "launch film", "demo walkthrough", "changelog reel", "captions", "screen capture"],
+  "tokens": {
+    "aspect_ratio": "16:9",
+    "fps": 60,
+    "audio_lufs": -14.0,
+    "cursor_zoom_scale": 1.45,
+    "caption_style": "bottom_third_clean_inter"
+  },
+  "guardrails": [
+    "Capture real live console recordings at 1440p; never fabricate fake UI screenshots in launch demos.",
+    "Normalize narration to -14 LUFS and strip dead silence > 0.35s."
+  ],
+  "routing_rules": [
+    {
+      "id": "video_audio_chain",
+      "axis": "audio_source",
+      "active": true,
+      "branches": {
+        "studio_mic": {"match_keywords": ["studio", "sm7b", "narrated", "launch film"], "apply_voice_enhance": true},
+        "quick_loom": {"match_keywords": ["loom", "pr walkthrough", "internal"], "apply_voice_enhance": false}
+      }
+    }
+  ]
+}

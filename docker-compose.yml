@@ -1,0 +1,17 @@
+services:
+  psionic:
+    build: .
+    ports:
+      - "127.0.0.1:8791:8791"
+    environment:
+      PSIONIC_VAULT: /data
+      PSIONIC_HOST: 0.0.0.0
+      PSIONIC_PORT: 8791
+      # Required when binding to 0.0.0.0:
+      PSIONIC_SERVER_API_KEY: "${PSIONIC_SERVER_API_KEY:?Set PSIONIC_SERVER_API_KEY before starting Docker}"
+    volumes:
+      - psionic-data:/data
+    restart: unless-stopped
+
+volumes:
+  psionic-data:
