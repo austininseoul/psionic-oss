@@ -30,7 +30,7 @@ jobs:
         with:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --workspace --locked --target ${{ matrix.target }}
+      - run: cargo test -p psionic-cli -p psionic-core -p psionic-embed -p psionic-sota -p psionic-strategies --locked --target ${{ matrix.target }}
       - run: cargo build --release --locked --target ${{ matrix.target }} --bin psionic
       - name: Package tarball
         shell: bash

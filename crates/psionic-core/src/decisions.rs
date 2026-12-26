@@ -608,7 +608,7 @@ impl DecisionsClient {
                                 let cost_usd = raw
                                     .pointer("/usage/cost")
                                     .and_then(Value::as_f64)
-                                    .unwrap_or_else(|| (input_tokens as f64) * 0.10 / 1_000_000.0);
+                                    .unwrap_or((input_tokens as f64) * 0.10 / 1_000_000.0);
                                 let actual_model = raw
                                     .get("model")
                                     .and_then(Value::as_str)
