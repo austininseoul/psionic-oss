@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
 REPO="${PSIONIC_GITHUB_REPO:-austininseoul/psionic-oss}"
 VERSION="${PSIONIC_VERSION:-latest}"
@@ -31,14 +31,14 @@ tarball="psionic-${target}.tar.gz"
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 
-curl_flags=(-fsSL)
-if [ "${PSIONIC_ALLOW_INSECURE_HTTP:-0}" != "1" ]; then
-  curl_flags+=(--proto '=https' --tlsv1.2)
-fi
-
 echo "Downloading ${base_url}/${tarball}..."
-curl "${curl_flags[@]}" "${base_url}/${tarball}" -o "${tmp_dir}/${tarball}"
-curl "${curl_flags[@]}" "${base_url}/SHA256SUMS" -o "${tmp_dir}/SHA256SUMS"
+if [ "${PSIONIC_ALLOW_INSECURE_HTTP:-0}" != "1" ]; then
+  curl -fsSL --proto '=https' --tlsv1.2 "${base_url}/${tarball}" -o "${tmp_dir}/${tarball}"
+  curl -fsSL --proto '=https' --tlsv1.2 "${base_url}/SHA256SUMS" -o "${tmp_dir}/SHA256SUMS"
+else
+  curl -fsSL "${base_url}/${tarball}" -o "${tmp_dir}/${tarball}"
+  curl -fsSL "${base_url}/SHA256SUMS" -o "${tmp_dir}/SHA256SUMS"
+fi
 
 expected="$(awk -v f="${tarball}" '$2 == f {print $1; exit}' "${tmp_dir}/SHA256SUMS")"
 if [ -z "${expected}" ]; then
