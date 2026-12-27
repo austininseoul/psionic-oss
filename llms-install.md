@@ -1,6 +1,6 @@
 # Installing Psionic Memory MCP Server (Cline / Agent Setup Guide)
 
-Psionic provides persistent long-term memory across coding sessions using a single-file SQLite WAL engine with 5-lane hybrid retrieval (FTS5 BM25 + rare-term IDF + trigram substring + entity graph + optional local int8 ONNX vectors) and 9 MCP tools (`psionic_remember`, `psionic_recall`, `psionic_reflect`, `psionic_get`, `psionic_update`, `psionic_forget`, `psionic_list`, `psionic_vault_stats`, `psionic_session_summary`).
+Psionic provides persistent long-term memory across coding sessions using a single-file SQLite WAL engine with 5-lane hybrid retrieval (FTS5 BM25 + rare-term IDF + trigram substring + entity graph + optional local int8 ONNX vectors) and 9 MCP tools (`psionic_retain`, `psionic_recall`, `psionic_search`, `psionic_reflect`, `psionic_forget`, `psionic_strategy_save`, `psionic_strategy_list`, `psionic_strategy_hit`, `psionic_usage`).
 
 Choose **Option 1 (Free Hosted Cloud — fastest, zero local compile)** or **Option 2 (100% Local MIT Rust Binary — zero API key)**.
 
@@ -70,4 +70,4 @@ psionic --version
 }
 ```
 
-4. Verify connection by calling `psionic_vault_stats` (returns vault path, memory count, and engine status).
+4. Verify connection by calling `psionic_usage` (Cloud) or `psionic_recall` (local) (returns vault path, memory count, and engine status).
