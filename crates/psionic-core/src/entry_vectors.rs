@@ -153,6 +153,10 @@ mod tests {
             "length"
         }
 
+        fn dim(&self) -> usize {
+            2
+        }
+
         fn embed_documents(&self, texts: &[String]) -> anyhow::Result<Vec<Vec<f32>>> {
             self.batches
                 .lock()
@@ -167,6 +171,15 @@ mod tests {
 
         fn embed_query(&self, query: &str) -> anyhow::Result<Vec<f32>> {
             Ok(vec![f32::from(u8::try_from(query.len())?), 1.0])
+        }
+
+        fn embed_timeout(
+            &self,
+            text: &str,
+            _is_query: bool,
+            _timeout: std::time::Duration,
+        ) -> anyhow::Result<Vec<f32>> {
+            self.embed_query(text)
         }
     }
 

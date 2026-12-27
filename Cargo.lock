@@ -1628,6 +1628,7 @@ dependencies = [
  "tempfile",
  "tokenizers",
  "tokio",
+ "tracing",
 ]
 
 [[package]]

@@ -32,7 +32,7 @@
   "homepage": "https://psionic.sh/docs/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/austininseoul/psionic-mcp.git",
+    "url": "git+https://github.com/austininseoul/psionic-oss.git",
     "directory": "packages/psionic-mcp"
   },
   "scripts": {

@@ -127,26 +127,13 @@ impl OnnxEmbedder {
             worker,
         })
     }
-}
 
-impl TextEmbedder for OnnxEmbedder {
-    fn model_id(&self) -> &str {
-        MODEL_ID
-    }
-
-    fn embed_documents(&self, texts: &[String]) -> Result<Vec<Vec<f32>>> {
-        let mut vectors = Vec::with_capacity(texts.len());
-        for batch in texts.chunks(EMBED_BATCH) {
-            let clipped = batch
-                .iter()
-                .map(|t| clip_to_window(t, self.max_input_chars))
-                .collect();
-            vectors.extend(self.worker.embed(clipped)?);
-        }
-        Ok(vectors)
-    }
-
-    fn embed_query(&self, query: &str) -> Result<Vec<f32>> {
+    /// The cached vector of `query`, or the one `run` computes.
+    fn query_vector(
+        &self,
+        query: &str,
+        run: impl FnOnce(Vec<String>) -> Result<Vec<Vec<f32>>>,
+    ) -> Result<Vec<f32>> {
         ensure!(!query.is_empty(), "cannot embed an empty query");
         let text = clip_to_window(
             &format!("{}{query}", self.query_prefix),
@@ -162,16 +149,50 @@ impl TextEmbedder for OnnxEmbedder {
         if let Some(vector) = cached {
             return Ok(vector);
         }
-        let vector = self
-            .worker
-            .embed(vec![text.clone()])?
-            .pop()
-            .context("embedding model returned no vector")?;
+        let vector = only_vector(run(vec![text.clone()])?)?;
         self.queries
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .put(text, vector.clone());
         Ok(vector)
+    }
+}
+
+fn only_vector(mut vectors: Vec<Vec<f32>>) -> Result<Vec<f32>> {
+    vectors.pop().context("embedding model returned no vector")
+}
+
+impl TextEmbedder for OnnxEmbedder {
+    fn model_id(&self) -> &str {
+        MODEL_ID
+    }
+
+    fn dim(&self) -> usize {
+        EMBEDDING_DIM
+    }
+
+    fn embed_documents(&self, texts: &[String]) -> Result<Vec<Vec<f32>>> {
+        let mut vectors = Vec::with_capacity(texts.len());
+        for batch in texts.chunks(EMBED_BATCH) {
+            let clipped = batch
+                .iter()
+                .map(|t| clip_to_window(t, self.max_input_chars))
+                .collect();
+            vectors.extend(self.worker.embed(clipped)?);
+        }
+        Ok(vectors)
+    }
+
+    fn embed_query(&self, query: &str) -> Result<Vec<f32>> {
+        self.query_vector(query, |texts| self.worker.embed(texts))
+    }
+
+    fn embed_timeout(&self, text: &str, is_query: bool, timeout: Duration) -> Result<Vec<f32>> {
+        let run = |texts| self.worker.embed_timeout(texts, timeout);
+        if is_query {
+            return self.query_vector(text, run);
+        }
+        only_vector(run(vec![clip_to_window(text, self.max_input_chars)])?)
     }
 }
 

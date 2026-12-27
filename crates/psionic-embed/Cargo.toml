@@ -24,6 +24,7 @@ onnx-local = [
 [dependencies]
 anyhow.workspace = true
 psionic-core.workspace = true
+tracing.workspace = true
 dirs = { workspace = true, optional = true }
 hex = { workspace = true, optional = true }
 reqwest = { workspace = true, optional = true }

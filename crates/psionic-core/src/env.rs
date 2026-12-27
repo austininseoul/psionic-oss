@@ -2,6 +2,9 @@
 
 use std::env::VarError;
 
+/// Say on stderr that a legacy name was used; does nothing when legacy names are disabled.
+pub use crate::legacy::warn_avm_deprecated;
+
 /// Read `PSIONIC_<name>` (plus optional legacy alias when enabled).
 pub fn var(name: &str) -> Result<String, VarError> {
     #[cfg(any(test, feature = "test-env"))]

@@ -6,7 +6,7 @@
   "version": "0.2.0",
   "websiteUrl": "https://psionic.sh/docs/",
   "repository": {
-    "url": "https://github.com/austininseoul/psionic-mcp",
+    "url": "https://github.com/austininseoul/psionic-oss",
     "source": "github"
   },
   "remotes": [

@@ -52,6 +52,8 @@ pub(crate) mod legacy {
         Err(VarError::NotPresent)
     }
 
+    pub fn warn_avm_deprecated(_used: &str) {}
+
     pub fn legacy_gateway_url_env() -> Result<String, VarError> {
         Err(VarError::NotPresent)
     }
