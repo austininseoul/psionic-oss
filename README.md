@@ -15,7 +15,10 @@ Psionic is a single-file SQLite WAL memory engine (**1.6 ms** local 5-lane hybri
 Mint a free API key at [cloud.psionic.sh](https://cloud.psionic.sh) (or let your agent self-register with one `curl -X POST https://cloud.psionic.sh/v1/agents/register`) and connect every coding agent to one shared vault:
 
 ```bash
-export PSIONIC_API_KEY="psn_live_YOUR_KEY"
+# Mint a free Starter key (10K memories, 5K recalls/mo, zero browser signup):
+export PSIONIC_API_KEY=$(curl -sX POST https://cloud.psionic.sh/v1/agents/register \
+  -H "Content-Type: application/json" -d '{"agent_name":"claude-code"}' \
+  | node -e "console.log(JSON.parse(require('fs').readFileSync(0,'utf8')).api_key)")
 
 # Claude Code
 claude mcp add --transport http psionic https://cloud.psionic.sh/mcp \
