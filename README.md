@@ -1,8 +1,33 @@
 # Psionic — Open-Core Long-Term Memory Engine for AI Agents
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/Docs-psionic.sh%2Fdocs-335CFF.svg)](https://psionic.sh/docs/) [![Cloud Free Tier](https://img.shields.io/badge/Cloud-10K%20Memories%20Free-22D3EE.svg)](https://cloud.psionic.sh) [![npm psionic-mcp](https://img.shields.io/npm/v/psionic-mcp?label=psionic-mcp)](https://www.npmjs.com/package/psionic-mcp) [![Glama MCP](https://glama.ai/mcp/servers/austininseoul/psionic-oss/badges/score.svg)](https://glama.ai/mcp/servers/austininseoul/psionic-oss)
 
-Psionic is a single-file SQLite WAL memory engine, 9-tool MCP server, and self-hosted HTTP daemon built in Rust for AI agents (Claude Code, Codex, Cursor, Antigravity, and custom runtimes).
+Psionic is a single-file SQLite WAL memory engine (**1.6 ms** local 5-lane hybrid search, **99.20%** LongMemEval-S sealed `MET`), 9-tool MCP server, and self-hosted HTTP daemon built in Rust for **Claude Code, Codex, Cursor, Antigravity, and Claude Desktop**.
+
+- **Try Free in 30 Seconds (Zero Install):** [Psionic Cloud](https://cloud.psionic.sh) — 10,000 memories, 5,000 recalls/month, 1 isolated vault, Streamable HTTP MCP (`https://cloud.psionic.sh/mcp`), no credit card.
+- **3-Minute Architecture Walkthrough:** [Watch on YouTube — I Replaced 5 Vector Databases With 1 SQLite File](https://www.youtube.com/watch?v=IixKAhOL0d0)
+- **Docs & Sealed Benchmarks:** [psionic.sh/docs](https://psionic.sh/docs/) · [psionic.sh/benchmarks](https://psionic.sh/benchmarks/)
+
+![Psionic five-lane hybrid retrieval inside one SQLite WAL file](https://psionic.sh/images/01-five-lane-architecture.png)
+
+## Fastest Start: 30-Second Hosted Remote MCP (Free Tier)
+
+Mint a free API key at [cloud.psionic.sh](https://cloud.psionic.sh) (or let your agent self-register with one `curl -X POST https://cloud.psionic.sh/v1/agents/register`) and connect every coding agent to one shared vault:
+
+```bash
+export PSIONIC_API_KEY="psn_live_YOUR_KEY"
+
+# Claude Code
+claude mcp add --transport http psionic https://cloud.psionic.sh/mcp \
+  --header "Authorization: Bearer $PSIONIC_API_KEY"
+
+# Codex CLI
+codex mcp add psionic --url https://cloud.psionic.sh/mcp \
+  --bearer-token-env-var PSIONIC_API_KEY
+
+# Verify all 9 tools, 3 prompts, and 3 vault resources live
+npx -y psionic-mcp doctor --url https://cloud.psionic.sh
+```
 
 ## What Is Open-Source (MIT)
 
