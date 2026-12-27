@@ -68,3 +68,11 @@ node --test "packages/psionic-sdk/test/*.test.mjs" "packages/psionic-mcp/test/*.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Glama MCP Server Listing
+
+Psionic is listed on [Glama MCP Servers](https://glama.ai/mcp/servers/austininseoul/psionic-oss), where you can:
+- browse the server's 9 tools and inspect its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![Psionic MCP server](https://glama.ai/mcp/servers/austininseoul/psionic-oss/badges/score.svg)](https://glama.ai/mcp/servers/austininseoul/psionic-oss)
