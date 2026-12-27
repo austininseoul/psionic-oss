@@ -1,6 +1,8 @@
 # Psionic — Open-Core Long-Term Memory Engine for AI Agents
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/Docs-psionic.sh%2Fdocs-335CFF.svg)](https://psionic.sh/docs/) [![Cloud Free Tier](https://img.shields.io/badge/Cloud-10K%20Memories%20Free-22D3EE.svg)](https://cloud.psionic.sh) [![npm psionic-mcp](https://img.shields.io/npm/v/psionic-mcp?label=psionic-mcp)](https://www.npmjs.com/package/psionic-mcp) [![Glama MCP](https://glama.ai/mcp/servers/austininseoul/psionic-oss/badges/score.svg)](https://glama.ai/mcp/servers/austininseoul/psionic-oss)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-austininseoul-psionic-oss-0b80a38a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-austininseoul-psionic-oss-0b80a38a)
+
 
 Psionic is a single-file SQLite WAL memory engine (**1.6 ms** local 5-lane hybrid search, **99.20%** LongMemEval-S sealed `MET`), 9-tool MCP server, and self-hosted HTTP daemon built in Rust for **Claude Code, Codex, Cursor, Antigravity, and Claude Desktop**.
 
